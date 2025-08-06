@@ -8,8 +8,9 @@ interface ToDoProps {
 };
 
 function ToDo({ index, task, tasks, setTasks }: ToDoProps) {
-    const [input, setInput] = useState("");
+    const [_input, setInput] = useState("");
     const [isEditting, setIsEditting] = useState(false);
+    const [isChecked, setIsChecked] = useState(false);
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { value } = event.target;
@@ -28,14 +29,26 @@ function ToDo({ index, task, tasks, setTasks }: ToDoProps) {
         setTasks(newTaskList);
     };
 
+    const handleChecked = (event : React.ChangeEvent<HTMLInputElement>) => {
+        const { target } = event;
+        target.checked = !target.checked; 
+        // setIsChecked(!isChecked);
+    };
+
     return(
-        <tr id={`task-${index}`} className="task-container">
+        <tr key={ `task-${index}` } id={ `task-${index}` } className="task-container">
             <td>
-                <input type="checkbox" />
+                <div>
+                    <input type="checkbox" defaultChecked={false} onChange={handleChecked}/>
+                </div>
             </td>
             {
                 isEditting ? (
-                    <input onChange={handleChange} defaultValue={task}/>
+                    <td>
+                        <div>
+                            <input onChange={handleChange} defaultValue={task}/>
+                        </div>
+                    </td>
                 ) : (
                     <td>{task}</td>
                 )

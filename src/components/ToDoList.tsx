@@ -24,29 +24,38 @@ function ToDoList() {
     return (
         <div className="todo-list-container">
             <table className="todo-list">
-                <tr>
-                    <th>
-                        <input type="text" className="task-input" onChange={handleChange} placeholder="new task..."/>
-                    </th>
-                    <th onClick={addTask}>
-                        <td>Add</td>
-                    </th>
-                    <th>
-                        <td>Remove</td>
-                    </th>
-                </tr>
-                {
-                    tasks && tasks.map((task, index) => {
-                        return (
-                            <ToDo
-                                index={index}
-                                task={task}
-                                tasks={tasks}
-                                setTasks={setTasks}     
+                <thead>
+                    <tr>
+                        <th>
+                            <input
+                                type="text"
+                                className="task-input"
+                                onChange={handleChange}
+                                placeholder="new task..."
                             />
-                        );
-                    })
-                }
+                        </th>
+                        <th >
+                            <div onClick={addTask}>Add</div>
+                        </th>
+                        <th>
+                            <div>Remove</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        tasks && tasks.map((task, index) => {
+                            return (
+                                <ToDo
+                                    index={index}
+                                    task={task}
+                                    tasks={tasks}
+                                    setTasks={setTasks}
+                                />
+                            );
+                        })
+                    }
+                </tbody>
             </table>
         </div>
     );
