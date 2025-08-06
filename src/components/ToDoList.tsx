@@ -27,12 +27,14 @@ function ToDoList() {
                 <thead>
                     <tr>
                         <th>
-                            <input
-                                type="text"
-                                className="task-input"
-                                onChange={handleChange}
-                                placeholder="new task..."
-                            />
+                            <div>
+                                <input
+                                    type="text"
+                                    className="task-input"
+                                    onChange={handleChange}
+                                    placeholder="new task..."
+                                />
+                            </div>
                         </th>
                         <th >
                             <div onClick={addTask}>Add</div>

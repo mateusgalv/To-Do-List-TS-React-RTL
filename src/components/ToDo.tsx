@@ -29,10 +29,8 @@ function ToDo({ index, task, tasks, setTasks }: ToDoProps) {
         setTasks(newTaskList);
     };
 
-    const handleChecked = (event : React.ChangeEvent<HTMLInputElement>) => {
-        const { target } = event;
-        target.checked = !target.checked; 
-        // setIsChecked(!isChecked);
+    const handleChecked = () => {
+        // to be implemented
     };
 
     return(
@@ -50,11 +48,23 @@ function ToDo({ index, task, tasks, setTasks }: ToDoProps) {
                         </div>
                     </td>
                 ) : (
-                    <td>{task}</td>
+                    <td>
+                        <div>
+                            {task}
+                        </div>
+                    </td>
                 )
             }
-            <td onClick={handleEdit}>Edit</td>
-            <td onClick={handleDelete}>Delete</td>
+            <td>
+                <div onClick={handleEdit}>
+                    Edit
+                </div>
+            </td>
+            <td>
+                <div onClick={handleDelete}>
+                    Delete
+                </div>
+            </td>
         </tr>
     );
 }
