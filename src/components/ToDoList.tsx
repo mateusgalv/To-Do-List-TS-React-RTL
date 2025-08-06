@@ -1,10 +1,12 @@
 
 import { useState } from "react";
 import "../styles/Todo.css";
+import ToDo from "./ToDo";
 
 function ToDoList() {
     const [tasks, setTasks] = useState<string[]>([]);
     const [newTask, setNewTask] = useState("");
+
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { value } = event.target;
@@ -23,25 +25,25 @@ function ToDoList() {
         <div className="todo-list-container">
             <table className="todo-list">
                 <tr>
-                    <th></th>
                     <th>
                         <input type="text" className="task-input" onChange={handleChange} placeholder="new task..."/>
                     </th>
                     <th onClick={addTask}>
-                        Add
+                        <td>Add</td>
+                    </th>
+                    <th>
+                        <td>Remove</td>
                     </th>
                 </tr>
                 {
                     tasks && tasks.map((task, index) => {
                         return (
-                            <tr id={`task-${index}`} className="task-container">
-                                <td>
-                                    <input type="checkbox" />
-                                </td>
-                                <td>{task}</td>
-                                <td>Edit</td>
-                                <td>Delete</td>
-                            </tr>
+                            <ToDo
+                                index={index}
+                                task={task}
+                                tasks={tasks}
+                                setTasks={setTasks}     
+                            />
                         );
                     })
                 }
