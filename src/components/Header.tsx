@@ -18,27 +18,25 @@ function Header({ isLoggedIn, setIsLoggedIn }: HeaderProps) {
 
     return (
         <div className="header-container">
-            <div className="header-title">
-                <h1>To do list</h1>
-            </div>
+            <div className="header-elements">
+                <div className="header-title">
+                    <h1>To do list</h1>
+                </div>
             
-            <div className="user-container">
-            {
-                isLoggedIn ? (
-                    <div className="user-circle" onClick={handleLoginBtn}>
-                        
-                    </div>
-                ) : (
-                    <div className="user-circle" onClick={handleLoginBtn}>
-                        
-                    </div>
-                )
-            }
-            {
-                loginPopup && (
-                    <Login setIsLoggedIn={setIsLoggedIn} setLoginPopup={setLoginPopup}/>
-                )
-            }
+                <div className="user-container">
+                {
+                    isLoggedIn ? (
+                        <div className="user-circle" onClick={handleLoginBtn}></div>
+                    ) : (
+                        <div className="user-circle" onClick={handleLoginBtn}></div>
+                    )
+                }
+                {
+                    loginPopup && (
+                        <Login setIsLoggedIn={setIsLoggedIn} setLoginPopup={setLoginPopup}/>
+                    )
+                }
+                </div>
             </div>
         </div>
     );
